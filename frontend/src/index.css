@@ -1,0 +1,67 @@
+:root {
+  --gov-navy: #0a2540;
+  --gov-navy-dark: #06182c;
+  --gov-blue: #1a4b84;
+  --gov-blue-light: #eef4fb;
+  --gov-saffron: #ff9933;
+  --gov-saffron-deep: #d96b00;
+  --gov-green: #138808;
+  --gov-green-light: #eaf7ec;
+  --bg-page: #f4f6f9;
+  --bg-surface: #ffffff;
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --border-color: #d2dce8;
+  --shadow-sm: 0 1px 3px rgba(10, 37, 64, 0.08);
+  --shadow-md: 0 4px 14px rgba(10, 37, 64, 0.1);
+  --font-scale: 1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* GIGW High Contrast Mode */
+body.high-contrast {
+  --gov-navy: #000000;
+  --gov-navy-dark: #000000;
+  --gov-blue: #ffff00;
+  --gov-blue-light: #1a1a1a;
+  --gov-saffron: #ffff00;
+  --gov-saffron-deep: #ffff00;
+  --gov-green: #00ff66;
+  --gov-green-light: #111111;
+  --bg-page: #000000;
+  --bg-surface: #0d0d0d;
+  --text-primary: #ffffff;
+  --text-secondary: #ffff00;
+  --border-color: #ffff00;
+}
+
+body.high-contrast a,
+body.high-contrast button {
+  border-color: #ffff00 !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}

@@ -1,0 +1,740 @@
+
+/* =========================================
+   EDUBRIDGE - GOVERNMENT PORTAL DESIGN
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Noto Sans", Arial, Helvetica, sans-serif;
+  background: #f3f5f7;
+  color: #263746;
+}
+
+.container {
+  width: 92%;
+  max-width: 1250px;
+  margin: auto;
+}
+
+/* =========================================
+   GOVERNMENT HEADER
+========================================= */
+
+.gov-header {
+  background: #ffffff;
+  border-bottom: 1px solid #d5dce3;
+  position: relative;
+}
+
+.gov-header::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    #ff9933 0%,
+    #ff9933 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #138808 66.66%,
+    #138808 100%
+  );
+}
+
+.header-content {
+  min-height: 105px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 0;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand-symbol {
+  width: 58px;
+  height: 58px;
+  background: #173f67;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  border: 3px solid #d9e3ed;
+}
+
+.site-brand h1 {
+  color: #12395f;
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.site-brand p {
+  color: #526476;
+  font-size: 13px;
+}
+
+.header-right {
+  text-align: right;
+  font-size: 12px;
+  color: #526476;
+}
+
+.access-links {
+  margin-top: 10px;
+}
+
+.access-links a {
+  color: #174b7c;
+  text-decoration: none;
+}
+
+.access-links a:hover {
+  text-decoration: underline;
+}
+
+.access-links span {
+  margin: 0 8px;
+}
+
+/* =========================================
+   MAIN NAVIGATION
+========================================= */
+
+.main-nav {
+  background: #173f67;
+  border-bottom: 4px solid #ff9933;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 15px 19px;
+  font-size: 13px;
+  font-weight: 600;
+  border-right: 1px solid #365878;
+  transition: background 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: #0c3155;
+  border-bottom: 3px solid #138808;
+}
+
+/* =========================================
+   ANNOUNCEMENT BAR
+========================================= */
+
+.announcement {
+  display: flex;
+  background: #ffffff;
+  min-height: 43px;
+  border-bottom: 1px solid #d5dce3;
+}
+
+.announcement-label {
+  background: #a52a2a;
+  color: #ffffff;
+  padding: 13px 20px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.announcement-text {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: #293e52;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.homepage {
+  padding-bottom: 45px;
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: #647687;
+  margin: 20px 0;
+}
+
+/* =========================================
+   HERO / WELCOME BANNER
+========================================= */
+
+.hero-banner {
+  display: grid;
+  grid-template-columns: 2fr 0.9fr;
+  background: #ffffff;
+  border: 1px solid #cbd5df;
+  border-top: 4px solid #174b7c;
+  min-height: 280px;
+}
+
+.hero-content {
+  padding: 35px 38px;
+}
+
+.hero-label {
+  color: #a36a17;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.7px;
+  margin-bottom: 15px;
+}
+
+.hero-content h2 {
+  color: #12395f;
+  font-size: 30px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.hero-content p {
+  max-width: 650px;
+  color: #526476;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 23px;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 11px 20px;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 2px;
+}
+
+.primary-btn {
+  background: #174b7c;
+  color: #ffffff;
+  border: 1px solid #174b7c;
+}
+
+.secondary-btn {
+  background: #ffffff;
+  color: #174b7c;
+  border: 1px solid #174b7c;
+}
+
+.primary-btn:hover {
+  background: #0c3155;
+}
+
+.secondary-btn:hover {
+  background: #edf3f8;
+}
+
+/* =========================================
+   STUDENT SERVICES
+========================================= */
+
+.hero-side {
+  background: #edf2f6;
+  border-left: 1px solid #d1d9e0;
+  padding: 24px 20px;
+}
+
+.hero-side-heading {
+  color: #12395f;
+  font-size: 13px;
+  font-weight: bold;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #174b7c;
+  margin-bottom: 7px;
+}
+
+.hero-side a {
+  display: block;
+  color: #174b7c;
+  text-decoration: none;
+  font-size: 13px;
+  padding: 13px 4px;
+  border-bottom: 1px solid #d1d9e0;
+}
+
+.hero-side a:hover {
+  color: #138808;
+  text-decoration: underline;
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.information-section,
+.notices-section,
+.directory-section {
+  margin-top: 32px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #174b7c;
+  border-left: 4px solid #138808;
+  padding: 0 0 12px 12px;
+  margin-bottom: 18px;
+  gap: 12px;
+}
+
+.section-heading h3 {
+  color: #12395f;
+  font-size: 20px;
+  margin: 0;
+}
+
+.section-heading span {
+  color: #68798a;
+  font-size: 12px;
+}
+
+/* =========================================
+   INFORMATION PANELS
+========================================= */
+
+.information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.info-panel {
+  display: flex;
+  gap: 17px;
+  background: #ffffff;
+  border: 1px solid #d5dce3;
+  border-left: 3px solid #174b7c;
+  padding: 20px;
+}
+
+.info-panel:nth-child(2n) {
+  border-left-color: #138808;
+}
+
+.info-number {
+  font-size: 24px;
+  font-weight: bold;
+  color: #aab9c7;
+}
+
+.info-panel h4 {
+  color: #174b7c;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+
+.info-panel p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #596b7c;
+  margin-bottom: 9px;
+}
+
+.info-panel a {
+  color: #174b7c;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.info-panel a:hover {
+  color: #138808;
+  text-decoration: underline;
+}
+
+/* =========================================
+   NOTICE BOARD
+========================================= */
+
+.notice-board {
+  background: #ffffff;
+  border: 1px solid #d5dce3;
+  border-top: 3px solid #174b7c;
+  padding: 12px 20px;
+}
+
+.notice-board p {
+  font-size: 13px;
+  color: #425568;
+  padding: 12px 0;
+  margin: 0;
+  border-bottom: 1px solid #e1e5e9;
+  line-height: 1.6;
+}
+
+.notice-board p:last-child {
+  border-bottom: none;
+}
+
+/* =========================================
+   SCHOLARSHIP DIRECTORY
+========================================= */
+
+.directory-section {
+  background: #ffffff;
+  border: 1px solid #d5dce3;
+  border-top: 3px solid #174b7c;
+  padding: 24px;
+}
+
+.directory-section .section-heading {
+  margin-bottom: 22px;
+}
+
+.directory-section .section-heading span {
+  display: block;
+  margin-top: 6px;
+}
+
+.directory-section .section-heading .scheme-count {
+  display: inline-block;
+  background: #edf3f8;
+  color: #174b7c;
+  border: 1px solid #cbd8e4;
+  padding: 7px 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  margin: 0;
+}
+
+/* SEARCH AND FILTER */
+
+.scholarship-controls {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  background: #f4f6f8;
+  border: 1px solid #dce2e8;
+  padding: 18px;
+  margin-bottom: 22px;
+}
+
+.scholarship-search,
+.scholarship-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scholarship-controls label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #173f67;
+}
+
+.scholarship-controls input,
+.scholarship-controls select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: 1px solid #bfcbd6;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 13px;
+  color: #263746;
+  outline: none;
+}
+
+.scholarship-controls input:focus,
+.scholarship-controls select:focus {
+  border-color: #174b7c;
+  box-shadow: 0 0 0 2px rgba(23, 75, 124, 0.12);
+}
+
+.scholarship-controls input::placeholder {
+  color: #8997a4;
+}
+
+/* SCHOLARSHIP TABLE */
+
+.scholarship-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d5dce3;
+}
+
+.scholarship-table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 12px;
+}
+
+.scholarship-table thead {
+  background: #173f67;
+  color: #ffffff;
+}
+
+.scholarship-table th {
+  text-align: left;
+  padding: 15px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  border-right: 1px solid #365878;
+}
+
+.scholarship-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #dfe4e9;
+  border-right: 1px solid #e5e9ed;
+  color: #4b5d6e;
+  line-height: 1.7;
+  vertical-align: top;
+}
+
+.scholarship-table tbody tr:nth-child(even) {
+  background: #f5f7f9;
+}
+
+.scholarship-table tbody tr:hover {
+  background: #edf4f0;
+}
+
+.scholarship-table th:first-child,
+.scholarship-table td:first-child {
+  text-align: center;
+  width: 65px;
+}
+
+.scholarship-table th:last-child,
+.scholarship-table td:last-child {
+  border-right: none;
+}
+
+.scholarship-table .scheme-name {
+  color: #174b7c;
+  font-weight: 700;
+  min-width: 190px;
+}
+
+.scheme-link {
+  display: inline-block;
+  color: #174b7c;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px solid #174b7c;
+}
+
+.scheme-link:hover {
+  color: #138808;
+  border-color: #138808;
+}
+
+.no-results {
+  text-align: center;
+  padding: 28px !important;
+  color: #a52a2a !important;
+  font-weight: 600;
+}
+
+/* DIRECTORY FOOTER */
+
+.directory-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #dce2e8;
+}
+
+.directory-footer p {
+  max-width: 650px;
+  color: #68798a;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.view-all-btn {
+  display: inline-block;
+  background: #174b7c;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 11px 17px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #174b7c;
+  border-radius: 2px;
+}
+
+.view-all-btn:hover {
+  background: #0c3155;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.gov-footer {
+  background: #173f67;
+  color: #ffffff;
+  padding: 30px 0;
+  border-bottom: 5px solid #138808;
+}
+
+.gov-footer h3 {
+  margin-bottom: 8px;
+  font-size: 21px;
+}
+
+.gov-footer p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.footer-note {
+  border-top: 1px solid #52708d;
+  padding-top: 13px;
+  margin-top: 18px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-right {
+    text-align: left;
+  }
+
+  .nav-links {
+    flex-direction: column;
+  }
+
+  .nav-links a {
+    padding: 13px 15px;
+    border-bottom: 1px solid #365878;
+  }
+
+  .announcement {
+    flex-direction: column;
+  }
+
+  .announcement-text {
+    padding: 12px 15px;
+  }
+
+  .hero-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding: 25px 20px;
+  }
+
+  .hero-content h2 {
+    font-size: 24px;
+  }
+
+  .hero-side {
+    border-left: none;
+    border-top: 1px solid #d1d9e0;
+  }
+
+  .information-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .scholarship-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .directory-section {
+    padding: 16px;
+  }
+
+  .directory-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .container {
+    width: 94%;
+  }
+
+  .site-brand h1 {
+    font-size: 23px;
+  }
+
+  .site-brand p {
+    font-size: 11px;
+  }
+
+  .brand-symbol {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+
+  .hero-content h2 {
+    font-size: 22px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    text-align: center;
+  }
+
+  .directory-section .section-heading .scheme-count {
+    align-self: flex-start;
+  }
+}
