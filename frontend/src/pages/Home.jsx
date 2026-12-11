@@ -57,7 +57,6 @@ function Home() {
 
   return (
     <div className="homepage">
-
       <div className="breadcrumb">
         Home / Student Support Portal
       </div>
@@ -93,10 +92,7 @@ function Home() {
         </div>
 
         <div className="hero-side">
-          <div className="hero-side-heading">
-            STUDENT SERVICES
-          </div>
-
+          <div className="hero-side-heading">STUDENT SERVICES</div>
           <Link to="/scholarships">Search Scholarships →</Link>
           <Link to="/eligibility">Check Eligibility →</Link>
           <Link to="/scholarships">Explore Entitlements →</Link>
@@ -166,34 +162,21 @@ function Home() {
         <div className="featured-grid">
           {scholarships.slice(0, 3).map((scheme) => (
             <div className="featured-card" key={scheme.id}>
-
               <div className="featured-card-top">
-                <span className="featured-tag">
-                  GOVERNMENT SCHEME
-                </span>
-                <span className="featured-number">
-                  0{scheme.id}
-                </span>
+                <span className="featured-tag">GOVERNMENT SCHEME</span>
+                <span className="featured-number">0{scheme.id}</span>
               </div>
 
               <h4>{scheme.name}</h4>
-
-              <p className="featured-provider">
-                {scheme.provider}
-              </p>
-
-              <p className="featured-description">
-                {scheme.eligibility}
-              </p>
+              <p className="featured-provider">{scheme.provider}</p>
+              <p className="featured-description">{scheme.eligibility}</p>
 
               <div className="featured-card-footer">
                 <span>{scheme.level}</span>
-
-                <Link to="/scholarships">
+                <Link to={`/scholarships/${scheme.id}`}>
                   View Details →
                 </Link>
               </div>
-
             </div>
           ))}
         </div>
@@ -228,7 +211,6 @@ function Home() {
         <div className="scholarship-controls">
           <div className="scholarship-search">
             <label htmlFor="scheme-search">Search Scholarship</label>
-
             <input
               id="scheme-search"
               type="search"
@@ -240,7 +222,6 @@ function Home() {
 
           <div className="scholarship-filter">
             <label htmlFor="scheme-category">Filter by Category</label>
-
             <select
               id="scheme-category"
               value={selectedCategory}
@@ -278,7 +259,7 @@ function Home() {
                     <td>{scheme.level}</td>
                     <td>
                       <Link
-                        to="/scholarships"
+                        to={`/scholarships/${scheme.id}`}
                         className="scheme-link"
                       >
                         View Details →
@@ -313,7 +294,6 @@ function Home() {
           </a>
         </div>
       </section>
-
     </div>
   );
 }
