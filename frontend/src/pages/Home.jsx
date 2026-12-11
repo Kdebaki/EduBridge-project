@@ -1,5 +1,6 @@
 
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const scholarships = [
   {
@@ -81,13 +82,13 @@ function Home() {
           </p>
 
           <div className="hero-buttons">
-            <a href="/scholarships" className="primary-btn">
+            <Link to="/scholarships" className="primary-btn">
               Explore Scholarships
-            </a>
+            </Link>
 
-            <a href="/eligibility" className="secondary-btn">
+            <Link to="/eligibility" className="secondary-btn">
               Check Eligibility
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -96,10 +97,10 @@ function Home() {
             STUDENT SERVICES
           </div>
 
-          <a href="/scholarships">Search Scholarships →</a>
-          <a href="/eligibility">Check Eligibility →</a>
-          <a href="/entitlements">Explore Entitlements →</a>
-          <a href="/notices">Application Guidance →</a>
+          <Link to="/scholarships">Search Scholarships →</Link>
+          <Link to="/eligibility">Check Eligibility →</Link>
+          <Link to="/scholarships">Explore Entitlements →</Link>
+          <Link to="/scholarships">Application Guidance →</Link>
         </div>
       </section>
 
@@ -116,7 +117,7 @@ function Home() {
             <div>
               <h4>Scholarship Discovery</h4>
               <p>Explore available scholarship schemes based on your educational requirements.</p>
-              <a href="/scholarships">View Details →</a>
+              <Link to="/scholarships">View Details →</Link>
             </div>
           </div>
 
@@ -125,7 +126,7 @@ function Home() {
             <div>
               <h4>Eligibility Assessment</h4>
               <p>Understand eligibility requirements using your student profile.</p>
-              <a href="/eligibility">Check Now →</a>
+              <Link to="/eligibility">Check Now →</Link>
             </div>
           </div>
 
@@ -134,7 +135,7 @@ function Home() {
             <div>
               <h4>Student Entitlements</h4>
               <p>Learn about educational benefits and financial assistance.</p>
-              <a href="/entitlements">Know More →</a>
+              <Link to="/scholarships">Know More →</Link>
             </div>
           </div>
 
@@ -143,13 +144,13 @@ function Home() {
             <div>
               <h4>Application Guidance</h4>
               <p>Find information about documents, procedures and deadlines.</p>
-              <a href="/notices">Read Guidelines →</a>
+              <Link to="/scholarships">Read Guidelines →</Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* FEATURED SCHOLARSHIPS - NEW SECTION */}
+      {/* FEATURED SCHOLARSHIPS */}
       <section className="featured-section">
         <div className="section-heading">
           <div>
@@ -157,9 +158,9 @@ function Home() {
             <span>Selected Government Scholarship Schemes</span>
           </div>
 
-          <a href="/scholarships" className="featured-view-all">
+          <Link to="/scholarships" className="featured-view-all">
             View All Scholarships →
-          </a>
+          </Link>
         </div>
 
         <div className="featured-grid">
@@ -188,13 +189,9 @@ function Home() {
               <div className="featured-card-footer">
                 <span>{scheme.level}</span>
 
-                <a
-                  href="https://scholarships.gov.in/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View Details ↗
-                </a>
+                <Link to="/scholarships">
+                  View Details →
+                </Link>
               </div>
 
             </div>
@@ -280,14 +277,12 @@ function Home() {
                     <td>{scheme.eligibility}</td>
                     <td>{scheme.level}</td>
                     <td>
-                      <a
-                        href="https://scholarships.gov.in/"
-                        target="_blank"
-                        rel="noreferrer"
+                      <Link
+                        to="/scholarships"
                         className="scheme-link"
                       >
-                        View Details ↗
-                      </a>
+                        View Details →
+                      </Link>
                     </td>
                   </tr>
                 ))
@@ -311,7 +306,7 @@ function Home() {
           <a
             href="https://scholarships.gov.in/"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="view-all-btn"
           >
             Visit National Scholarship Portal ↗
