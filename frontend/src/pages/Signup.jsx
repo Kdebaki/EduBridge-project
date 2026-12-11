@@ -1,9 +1,92 @@
 
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import './Auth.css';
 
+async function hashPassword(password) {
+  const data = new TextEncoder().encode(password);
+  const hash = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hash))
+    .map(b => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
 function Signup() {
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState({
+    full_name: '',
+    email: '',
+    mobile: '',
+    password: '',
+    confirmPassword: ''
+  });
+
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
+
+    if (formData.password !== formData.confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
+
+    if (formData.password.length < 8) {
+      setError('Password must contain at least 8 characters.');
+      return;
+    }
+
+    if (!/^\d{10}$/.test(formData.mobile)) {
+      setError('Enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    try {
+      const accounts = JSON.parse(
+        localStorage.getItem('edubridgeAccounts') || '[]'
+      );
+
+      const email = formData.email.trim().toLowerCase();
+
+      if (accounts.some(user => user.email === email)) {
+        setError('This email is already registered.');
+        return;
+      }
+
+      const passwordHash = await hashPassword(formData.password);
+
+      accounts.push({
+        full_name: formData.full_name.trim(),
+        email,
+        mobile: formData.mobile,
+        passwordHash
+      });
+
+      localStorage.setItem(
+        'edubridgeAccounts',
+        JSON.stringify(accounts)
+      );
+
+      setSuccess('Registration successful! Redirecting to Login...');
+
+      setTimeout(() => navigate('/login'), 1200);
+
+    } catch (err) {
+      setError('Registration failed. Please try again.');
+    }
+  };
+
   return (
     <div className="auth-page">
       <div className="auth-top-strip">
@@ -29,24 +112,68 @@ function Signup() {
           Create your EduBridge account
         </p>
 
-        <form onSubmit={(e) => {
-          e.preventDefault();
-          alert('Registration functionality will be connected soon.');
-        }}>
+        <form onSubmit={handleSubmit}>
           <label>Full Name</label>
-          <input type="text" placeholder="Enter your full name" required />
+          <input
+            name="full_name"
+            placeholder="Enter your full name"
+            value={formData.full_name}
+            onChange={handleChange}
+            required
+          />
 
           <label>Email Address</label>
-          <input type="email" placeholder="Enter your email" required />
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
 
           <label>Mobile Number</label>
-          <input type="tel" placeholder="Enter your mobile number" required />
+          <input
+            type="tel"
+            name="mobile"
+            placeholder="Enter your 10-digit mobile number"
+            value={formData.mobile}
+            onChange={handleChange}
+            maxLength="10"
+            required
+          />
 
           <label>Create Password</label>
-          <input type="password" placeholder="Create a password" required />
+          <input
+            type="password"
+            name="password"
+            placeholder="Create a password"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
 
           <label>Confirm Password</label>
-          <input type="password" placeholder="Confirm your password" required />
+          <input
+            type="password"
+            name="confirmPassword"
+            placeholder="Confirm your password"
+            value={formData.confirmPassword}
+            onChange={handleChange}
+            required
+          />
+
+          {error && (
+            <p style={{ color: 'red', marginTop: '12px' }}>
+              {error}
+            </p>
+          )}
+
+          {success && (
+            <p style={{ color: 'green', marginTop: '12px' }}>
+              {success}
+            </p>
+          )}
 
           <button type="submit" className="auth-button">
             REGISTER
