@@ -61,6 +61,7 @@ function Home() {
         Home / Student Support Portal
       </div>
 
+      {/* HERO SECTION */}
       <section className="hero-banner">
         <div className="hero-content">
           <div className="hero-label">
@@ -102,6 +103,7 @@ function Home() {
         </div>
       </section>
 
+      {/* IMPORTANT INFORMATION */}
       <section className="information-section">
         <div className="section-heading">
           <h3>Important Information</h3>
@@ -147,6 +149,60 @@ function Home() {
         </div>
       </section>
 
+      {/* FEATURED SCHOLARSHIPS - NEW SECTION */}
+      <section className="featured-section">
+        <div className="section-heading">
+          <div>
+            <h3>Featured Scholarships</h3>
+            <span>Selected Government Scholarship Schemes</span>
+          </div>
+
+          <a href="/scholarships" className="featured-view-all">
+            View All Scholarships →
+          </a>
+        </div>
+
+        <div className="featured-grid">
+          {scholarships.slice(0, 3).map((scheme) => (
+            <div className="featured-card" key={scheme.id}>
+
+              <div className="featured-card-top">
+                <span className="featured-tag">
+                  GOVERNMENT SCHEME
+                </span>
+                <span className="featured-number">
+                  0{scheme.id}
+                </span>
+              </div>
+
+              <h4>{scheme.name}</h4>
+
+              <p className="featured-provider">
+                {scheme.provider}
+              </p>
+
+              <p className="featured-description">
+                {scheme.eligibility}
+              </p>
+
+              <div className="featured-card-footer">
+                <span>{scheme.level}</span>
+
+                <a
+                  href="https://scholarships.gov.in/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View Details ↗
+                </a>
+              </div>
+
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* NOTICES */}
       <section className="notices-section">
         <div className="section-heading">
           <h3>Important Notices & Announcements</h3>
@@ -159,12 +215,14 @@ function Home() {
         </div>
       </section>
 
+      {/* SCHOLARSHIP DIRECTORY */}
       <section className="directory-section">
         <div className="section-heading">
           <div>
             <h3>Scholarship Information</h3>
             <span>Explore selected government scholarship schemes</span>
           </div>
+
           <span className="scheme-count">
             {filteredScholarships.length} Schemes
           </span>
@@ -173,6 +231,7 @@ function Home() {
         <div className="scholarship-controls">
           <div className="scholarship-search">
             <label htmlFor="scheme-search">Search Scholarship</label>
+
             <input
               id="scheme-search"
               type="search"
@@ -184,6 +243,7 @@ function Home() {
 
           <div className="scholarship-filter">
             <label htmlFor="scheme-category">Filter by Category</label>
+
             <select
               id="scheme-category"
               value={selectedCategory}
